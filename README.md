@@ -190,13 +190,3 @@ Lưu số liệu chạy thật vào báo cáo; không được coi số liệu m
 - Mở rộng kiểm thử tự động và giám sát hệ thống, sao lưu trước khi triển khai production.
 - Chuẩn hóa báo cáo thực nghiệm: thời gian truy vấn, cache hit/miss, truy vấn Cypher và ảnh minh chứng ba CSDL.
 
-
-
-## Bổ sung kiểm thử theo yêu cầu giảng viên (12/12/2026)
-
-- [Đề cương kiểm thử tính đúng đắn / đồng bộ 3 NoSQL / hiệu năng](docs/TEACHER_DB_VERIFICATION.md)
-- [Kịch bản quay video thao tác thật cho 3 thành viên](docs/VIDEO_DEMO_3DB.md)
-- Kiểm tra chỉ đọc: `npm run evidence:teacher` (hoặc `node backend/src/data/teacher-evidence.js minhchung_nosql/before.json` để tạo JSON sạch).
-- Đo riêng từng hệ: `npm run benchmark:engines` (5 warmup, 50 lần mỗi truy vấn, không sửa DB).
-- Đối chiếu một đơn khách số lượng 2: `node scripts/teacher-compare.mjs before.json after.json 2`.
-- **An toàn:** không chạy seed hoặc xóa Docker volumes trên DB cần giữ; kiểm tra root .env MONGO_URI cổng máy đang dùng (ví dụ Docker MongoDB tại 127.0.0.1:27018 trên máy nhóm). Các kết quả mới phải chạy/chụp thật, không suy diễn PASS từ bản hướng dẫn.
