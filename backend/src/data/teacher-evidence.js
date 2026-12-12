@@ -104,7 +104,7 @@ async function redisEvidence(mongo) {
     ping: await redis.ping(),
     keys: details,
     keyGroups: { cartCount, lockCount, tokenCount, paymentLockCount },
-    leaderboard: { length: await redis.zCard('leaderboard:foods'), topMembers: first(ranked.map(entry => ({ foodId: str(entry.value), score: entry.score }))), orphanMembers: orphanRankEntries.length }
+    leaderboard: { length: await redis.zCard('leaderboard:foods'), totalScore: ranked.reduce((sum, entry) => sum + entry.score, 0), topMembers: first(ranked.map(entry => ({ foodId: str(entry.value), score: entry.score }))), orphanMembers: orphanRankEntries.length }
   };
 }
 
@@ -115,6 +115,7 @@ async function graphEvidence(mongo) {
     const relationsResult = await session.run('MATCH ()-[r]->() RETURN type(r) AS label, count(r) AS total');
     const foodResult = await session.run('MATCH (f:Food) OPTIONAL MATCH (f)-[:BELONGS_TO]->(c:Category) RETURN f.id AS foodId, collect(c.id) AS categories');
     const orderedResult = await session.run('MATCH (c:Customer)-[:ORDERED]->(f:Food) RETURN c.id AS customerId, f.id AS foodId');
+    const totalsResult = await session.run('MATCH ()-[r:ORDERED]->() RETURN coalesce(sum(r.count), 0) AS totalQuantity');
     const nodes = Object.fromEntries(nodesResult.records.map(row => [row.get('label'), row.get('total').toNumber()]));
     const relationships = Object.fromEntries(relationsResult.records.map(row => [row.get('label'), row.get('total').toNumber()]));
     const categoryOfFood = new Map(mongo._foods.map(f => [str(f._id), str(f.category)]));
@@ -130,6 +131,7 @@ async function graphEvidence(mongo) {
     warn(missingOrderEdges.length === 0, 'NEO4J_MISSING_ORDERED', first(missingOrderEdges));
     return {
       nodeCounts: nodes, relationshipCounts: relationships,
+      orderedQuantityTotal: Number(totalsResult.records[0].get('totalQuantity').toString()),
       reconciliation: {
         missingFoodNodes: missingFoods.length, wrongOrMissingFoodCategoryLinks: categoryMismatches.length,
         missingOrderEdges: missingOrderEdges.length,
