@@ -84,7 +84,7 @@ Chỉ chạy khi ứng dụng đã hoạt động và có tài khoản khách th
 
 ~~~powershell
 New-Item -ItemType Directory -Force .\minhchung_nosql | Out-Null
-npm run evidence:teacher | Set-Content -Encoding utf8 .\minhchung_nosql\before.json
+node .\backend\src\data\teacher-evidence.js .\minhchung_nosql\before.json
 ~~~
 
 Mở website tại http://localhost:5173; đăng nhập **khách hàng**, thêm ví dụ **một món số lượng 2** vào giỏ và **xác nhận tạo đơn**. Không cần chuyển khoản tiền thật; dùng đơn kiểm thử phù hợp. Chờ API trả thành công.
@@ -92,7 +92,7 @@ Mở website tại http://localhost:5173; đăng nhập **khách hàng**, thêm 
 **Sau khi đặt món**:
 
 ~~~powershell
-npm run evidence:teacher | Set-Content -Encoding utf8 .\minhchung_nosql\after.json
+node .\backend\src\data\teacher-evidence.js .\minhchung_nosql\after.json
 node .\scripts\teacher-compare.mjs .\minhchung_nosql\before.json .\minhchung_nosql\after.json 2
 ~~~
 
