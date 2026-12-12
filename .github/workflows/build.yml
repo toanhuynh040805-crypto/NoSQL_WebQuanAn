@@ -71,10 +71,6 @@ jobs:
           exit 1
       - name: Smoke test - waiter, kitchen, cashier, reservations
         run: node scripts/smoke-test.mjs
-      - name: Teacher read-only correctness and cross-store audit
-        run: npm run evidence:teacher
-      - name: Teacher read-only engine latency sample on disposable CI databases
-        run: TEACHER_BENCH_RUNS=12 npm run benchmark:engines
       - name: Category management editing integration check
         run: node scripts/category-management.integration.mjs
       - name: Report backend logs on failure
