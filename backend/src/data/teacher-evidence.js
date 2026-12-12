@@ -111,12 +111,10 @@ async function redisEvidence(mongo) {
 async function graphEvidence(mongo) {
   const session = neo4jDriver.session({ defaultAccessMode: neo4j.session.READ });
   try {
-    const [nodesResult, relationsResult, foodResult, orderedResult] = await Promise.all([
-      session.run('MATCH (n) RETURN labels(n)[0] AS label, count(n) AS total'),
-      session.run('MATCH ()-[r]->() RETURN type(r) AS label, count(r) AS total'),
-      session.run('MATCH (f:Food) OPTIONAL MATCH (f)-[:BELONGS_TO]->(c:Category) RETURN f.id AS foodId, collect(c.id) AS categories'),
-      session.run('MATCH (c:Customer)-[:ORDERED]->(f:Food) RETURN c.id AS customerId, f.id AS foodId')
-    ]);
+    const nodesResult = await session.run('MATCH (n) RETURN labels(n)[0] AS label, count(n) AS total');
+    const relationsResult = await session.run('MATCH ()-[r]->() RETURN type(r) AS label, count(r) AS total');
+    const foodResult = await session.run('MATCH (f:Food) OPTIONAL MATCH (f)-[:BELONGS_TO]->(c:Category) RETURN f.id AS foodId, collect(c.id) AS categories');
+    const orderedResult = await session.run('MATCH (c:Customer)-[:ORDERED]->(f:Food) RETURN c.id AS customerId, f.id AS foodId');
     const nodes = Object.fromEntries(nodesResult.records.map(row => [row.get('label'), row.get('total').toNumber()]));
     const relationships = Object.fromEntries(relationsResult.records.map(row => [row.get('label'), row.get('total').toNumber()]));
     const categoryOfFood = new Map(mongo._foods.map(f => [str(f._id), str(f.category)]));
