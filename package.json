@@ -10,8 +10,6 @@
     "build": "npm run build --prefix frontend",
     "restore:menu": "npm run restore:menu --prefix backend",
     "verify:databases": "npm run verify:databases --prefix backend",
-    "test:course": "node --test scripts/course-artifacts.test.mjs scripts/report-period.test.mjs scripts/teacher-compare.test.mjs",
-    "evidence:teacher": "npm run evidence:teacher --prefix backend",
-    "benchmark:engines": "npm run benchmark:engines --prefix backend"
+    "test:course": "node --test scripts/course-artifacts.test.mjs scripts/report-period.test.mjs"
   }
 }
