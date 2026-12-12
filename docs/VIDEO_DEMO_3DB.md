@@ -34,13 +34,13 @@ Trong PowerShell, chạy:
 ~~~powershell
 cd E:\Nhom37_QLQuanAn_NoSQL\NoSQL_WebQuanAn
 New-Item -ItemType Directory -Force .\minhchung_nosql | Out-Null
-npm run evidence:teacher | Set-Content -Encoding utf8 .\minhchung_nosql\before.json
+node .\backend\src\data\teacher-evidence.js .\minhchung_nosql\before.json
 ~~~
 
 Sau khi khách đặt 1 món số lượng 2:
 
 ~~~powershell
-npm run evidence:teacher | Set-Content -Encoding utf8 .\minhchung_nosql\after.json
+node .\backend\src\data\teacher-evidence.js .\minhchung_nosql\after.json
 node .\scripts\teacher-compare.mjs .\minhchung_nosql\before.json .\minhchung_nosql\after.json 2
 npm run benchmark:engines
 node .\scripts\benchmark-nosql.mjs
