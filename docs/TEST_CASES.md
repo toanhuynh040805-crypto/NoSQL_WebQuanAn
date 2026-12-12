@@ -99,3 +99,15 @@ Test tích hợp end-to-end chạy ở GitHub Actions `.github/workflows/build.y
 - Chứng minh từng hệ CSDL có dữ liệu thực sự chứ không chỉ liệt kê trong bài báo cáo.
 - Chứng minh REST API phân quyền và trạng thái đơn/bàn/thanh toán có ràng buộc.
 - Minh bạch chức năng đã tự động kiểm thử và chức năng còn chờ kiểm thử thủ công, đúng tính chất đồ án môn học.
+
+
+## 6. Bổ sung kiểm thử CSDL theo phản hồi giảng viên (12/12/2026)
+
+Xem [TEACHER_DB_VERIFICATION.md](TEACHER_DB_VERIFICATION.md) cho ma trận DB01–DB12 gồm: correctness, toàn vẹn, đồng bộ 3 CSDL, mô hình document/key-value/graph, benchmark, phân quyền và phục hồi. Bộ lệnh có sẵn:
+
+- `npm run evidence:teacher` — thống kê chỉ đọc cả MongoDB/Redis/Neo4j, cảnh báo graph drift; có thể ghi JSON sạch qua `node backend/src/data/teacher-evidence.js minhchung_nosql/before.json`.
+- `npm run benchmark:engines` — đo 5 warmup + 50 lần đọc mỗi hệ, min/mean/p95.
+- `node scripts/teacher-compare.mjs before.json after.json 2` — đối chiếu MongoDB orders +1, Redis leaderboard totalScore +2, Neo4j ORDERED quantity +2 sau một đơn test có tổng số lượng hai.
+- `npm run test:course` — thêm bài kiểm thử fixture giả lập nhằm xác nhận bộ compare phát hiện thiếu cập nhật Neo4j. Fixture chỉ kiểm tra code, **không thay số liệu thực tế**.
+
+[VIDEO_DEMO_3DB.md](VIDEO_DEMO_3DB.md) phân việc quay video cho Toàn/Tuấn/Hiền. Trạng thái PASS/FAIL trên máy nhóm cần ghi theo log thật.
