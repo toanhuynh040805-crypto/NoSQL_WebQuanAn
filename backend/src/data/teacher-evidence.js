@@ -1,5 +1,6 @@
 // Read-only evidence collection for the NoSQL course defense.
 // No seed, DEL, FLUSH*, CREATE, SET, MERGE or database writes are performed.
+import { writeFileSync } from 'node:fs';
 import mongoose from 'mongoose';
 import neo4j from 'neo4j-driver';
 import { connectDatabases, closeDatabases, redis, neo4jDriver } from '../config/database.js';
@@ -157,7 +158,12 @@ try {
     results: { errors: issues, warnings, correctness: issues.length ? 'FAIL' : 'PASS', synchronization: warnings.some(w => w.code.startsWith('NEO4J_')) ? 'WARN' : 'NO_GRAPH_DRIFT_FOUND' },
     note: 'Snapshot at one time; cross-engine reads are not transactional. Compare after background writes settle. Redis TTL and cache absence are normal. No performance conclusions from counts.'
   };
-  process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+  const evidence = JSON.stringify(report, null, 2) + '\n';
+  // Optional positional path writes clean JSON; stdout includes startup logs from connectDatabases().
+  if (process.argv[2]) {
+    writeFileSync(process.argv[2], evidence, 'utf8');
+    console.error('Saved read-only evidence to: ' + process.argv[2]);
+  } else process.stdout.write(evidence);
   if (issues.length && process.env.TEACHER_AUDIT_STRICT === '1') process.exitCode = 2;
 } catch (error) {
   console.error('AUDIT_ERROR: ' + error.message);
